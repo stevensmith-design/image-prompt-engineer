@@ -169,6 +169,8 @@ More worked examples: [`references/examples.md`](image-prompt-engineer/reference
 
 ## Install
 
+[`plugin/`](plugin) is the edition for Anthropic's plugin directory, generated from `image-prompt-engineer/`; the steps below are for this GitHub edition.
+
 **Claude Code**
 
 ```bash

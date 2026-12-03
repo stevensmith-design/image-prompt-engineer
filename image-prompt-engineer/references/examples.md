@@ -396,7 +396,9 @@ A striking fashion model wearing a tailored brown dress, sleek boots and holding
 }
 ```
 
+<!-- github-only:start -->
 Say **copy** and I'll put it on your clipboard.
+<!-- github-only:end -->
 
 **Refinements**
 1. Tell me what to change and I'll update the prompt.

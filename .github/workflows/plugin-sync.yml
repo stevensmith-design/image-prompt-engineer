@@ -1,0 +1,31 @@
+# Checks that plugin/ (the directory edition) is generated from image-prompt-engineer/ and meets the
+# directory's rules. Catches edits made on GitHub or in pull requests that skip the local git hook.
+name: plugin-sync
+
+on:
+  push:
+    branches: [main, directory]
+  pull_request:
+    branches: [main, directory]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the directory branch for the version check
+        run: git fetch --no-tags --depth=1 origin +refs/heads/directory:refs/remotes/origin/directory || echo "No directory branch yet."
+
+      - name: Check plugin/
+        env:
+          TARGET_BRANCH: ${{ github.event_name == 'pull_request' && github.base_ref || github.ref_name }}
+        run: |
+          if [ "$TARGET_BRANCH" = "directory" ]; then
+            python3 tools/sync_plugin.py --check
+          else
+            python3 tools/sync_plugin.py --check --version-warning
+          fi

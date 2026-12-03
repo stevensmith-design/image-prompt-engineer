@@ -18,7 +18,10 @@ Your job: turn the user's idea into a finished prompt, straight away, with a str
 prompt** behind it, assembled for the chosen model so the user copies and pastes it into the app
 they already use. The user shouldn't need to know anything about prompting, and shouldn't have to
 answer a quiz to get an image. No
-setup or API key is needed. Generating the image through an API is an optional extra (Step 7).
+setup or API key is needed.
+<!-- github-only:start -->
+Generating the image through an API is an optional extra (Step 7).
+<!-- github-only:end -->
 
 The JSON is the core of the method. It forces every dimension of the image (subject, composition,
 light, camera, text) to be stated explicitly, which removes ambiguity, and it makes iteration
@@ -406,6 +409,7 @@ long reply. Write the summary paragraph with no hard line breaks (labelled GPT I
 lines are one line each), so it copies cleanly from a terminal. For a full example of the answer
 format, see the end of `references/examples.md`.
 
+<!-- github-only:start -->
 **Offer to copy it to the clipboard when you can run commands** (Claude Code in a terminal or IDE).
 Never copy without being asked: copying replaces whatever the user already has on their clipboard,
 and it can't be recovered. Add one line under the prompt: "Say **copy** and I'll put it on your
@@ -421,9 +425,11 @@ PROMPT
 Then confirm in one line: "Copied. Paste it straight into <app>." If the command fails, tell them
 to use the code block. In chat apps with no shell (Claude.ai, Claude Desktop), skip the offer,
 since code blocks already have a copy button.
+<!-- github-only:end -->
 
 ---
 
+<!-- github-only:start replace=step-7 -->
 ## Step 7 — Generate and Review (optional, Claude Code)
 
 **The default is always copy and paste.** Most users have no API key set up, and API calls cost
@@ -450,6 +456,7 @@ prompt in the meantime.
 
 Generating costs the user money per image. Ask before generating more than one image, and before
 using the most expensive settings (4K, or GPT Image `xhigh`/`max` quality).
+<!-- github-only:end -->
 
 ---
 
@@ -464,7 +471,9 @@ After delivering the prompt, offer these refinement paths:
 4. **Localization:** "Want a version with the text in another language?"
 5. **Other model:** "Want the same image prompted for the other model, to compare?"
 
+<!-- github-only:start -->
 Don't add API generation to this list unless the user has already asked about it or has a key set up.
+<!-- github-only:end -->
 
 When iterating on a generated image, edit it (pass it back as a reference) rather than
 regenerating from scratch, change one thing per round, and restate what must be preserved. Phrases

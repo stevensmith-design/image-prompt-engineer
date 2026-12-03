@@ -62,8 +62,10 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
   aspect ratio and orientation into the prompt as a closing sentence ("Wide 16:9 landscape format."), and ask
   for a transparent background in words if needed.
 - **OpenAI Playground / API**: set model, size, quality and background as parameters. Needs an
-  OpenAI API account with billing, so mention it only for users who already have one. See
-  `scripts/generate.py`.
+  OpenAI API account with billing, so mention it only for users who already have one.
+  <!-- github-only:start -->
+  See `scripts/generate.py`.
+  <!-- github-only:end -->
 
 ## Prompting rules for GPT Image
 

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Keep plugin/ (the directory edition) in step with image-prompt-engineer/ (the GitHub edition).
+# Enabled by tools/setup.sh (git config core.hooksPath .githooks). Never ships: it's outside plugin/.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+if ! git diff --cached --name-only | grep -Eq '^(image-prompt-engineer/|plugin/|LICENSE$)'; then
+  exit 0
+fi
+
+python3 tools/sync_plugin.py
+git add plugin/
+
+branch=$(git symbolic-ref --short -q HEAD || echo "")
+if [ "$branch" = "directory" ]; then
+  version_flag=""                 # on the directory branch a version that wasn't raised blocks the commit
+else
+  version_flag="--version-warning" # elsewhere (main, feature branches) it's only a warning
+fi
+
+if ! python3 tools/sync_plugin.py --check $version_flag; then
+  echo "pre-commit: plugin/ check failed, commit blocked (see above)." >&2
+  exit 1
+fi

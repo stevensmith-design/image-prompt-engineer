@@ -51,7 +51,10 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
   key with billing enabled (the free tier has no image quota). Mention it only as the option for
   users who already have one.
 - **API / Vertex AI**: send the prompt as `input`, and set `aspect_ratio` and `image_size` in
-  `response_format`. See `scripts/generate.py`.
+  `response_format`.
+  <!-- github-only:start -->
+  See `scripts/generate.py`.
+  <!-- github-only:end -->
 
 ## Prompting rules for Nano Banana
 
@@ -74,6 +77,7 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
 - **Localization:** Nano Banana can translate text in place. Ask for "the same design with the text
   translated into Japanese", and check the output with a native speaker before using it.
 
+<!-- github-only:start -->
 ## API notes
 
 The Gemini API generates images through the Interactions endpoint:
@@ -94,3 +98,4 @@ x-goog-api-key: $GEMINI_API_KEY
 
 Up to two interim "thought" images may come back before the final one. The last image is the
 final render.
+<!-- github-only:end -->
