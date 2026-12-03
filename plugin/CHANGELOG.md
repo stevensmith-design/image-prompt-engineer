@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-03
+
+Updated from the GitHub edition. Changed files:
+
+- `skills/image-prompt-engineer/SKILL.md`
+
 ## 1.0.0 — first directory edition
 
 The edition for Anthropic's plugin directory. It writes the same prompts as the GitHub edition
