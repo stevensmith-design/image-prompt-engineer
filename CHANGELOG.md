@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — 2026-12-03
 
 - `plugin/`: a directory edition for Anthropic's plugin directory, generated from `image-prompt-engineer/`: the same prompts, without the clipboard and API-generation extras.
 - `tools/sync_plugin.py` generates and checks `plugin/`, with GitHub-only text marked in the skill; a git hook (`tools/setup.sh`), a GitHub Action and `tools/release_directory.sh` keep it in sync.

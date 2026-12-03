@@ -4,7 +4,7 @@ description: "Writes detailed, high-quality AI image prompts so the user doesn't
 license: MIT
 metadata:
   author: Steven Smith
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Image Prompt Engineer
