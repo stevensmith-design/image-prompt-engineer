@@ -128,14 +128,15 @@ images that reflect live data, **text rendering** for typography and other langu
 
 | | Nano Banana | GPT Image |
 |---|---|---|
-| Models | 2.1 (default), Pro, 2, 2 Lite | 2.5 Sunburst (default), 2.5 Flare, 2 |
+| Models | 3 (default), 2.1, Pro, 2, 2 Lite | 2.5 Sunburst (default), 2.5 Flare, 2 |
 | Text-to-image | Yes | Yes |
 | Reference images | Up to 14, by role | Numbered inputs |
 | Live web search | Yes (search grounding) | No, facts are written into the prompt |
 | Text rendering and localization | Yes | Yes |
 | Creative director (camera, lens, film stock) | Yes | Yes |
 | Edits that preserve the rest of the image | Yes | Yes, plus masks |
-| Transparent backgrounds | No | Yes |
+| Transparent backgrounds | Nano Banana 3, through the API | Yes |
+| Layers (split an image into movable layers) | Nano Banana 3, through the API | No |
 
 Model IDs, sizes and limits live in [`references/`](image-prompt-engineer/references), each with
 the date it was last checked against the official docs.

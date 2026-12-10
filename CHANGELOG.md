@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-12-11
 
+- Nano Banana 3 (`gemini-nano-banana-3`) is the new default Nano Banana model, with 8K output, transparent backgrounds and layers. Its reference notes cover both, and say they need the Gemini API, not the Gemini app.
+- Layer splits: the skill writes a prompt that splits an existing image into 3 to 6 layers (new `decompose` operation and `layers` field, Example 10, eval 14). The skill's description mentions layers and cut-outs, so it triggers for them.
+- `scripts/generate.py`: Nano Banana 3 by default, `background` for Nano Banana 3, `--layers` saves every layer, 8K, and a longer timeout.
 - `tools/sync_plugin.py --check` also runs the directory's word check (web addresses, domains, download and install wording, variables, CLI options) on `plugin/`; web addresses in the skill are marked GitHub-only.
 
 ## 1.1.0 — 2026-12-03

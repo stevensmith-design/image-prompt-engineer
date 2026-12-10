@@ -1,6 +1,6 @@
 # Worked Examples
 
-Nine examples across the five frameworks and both model families. Each shows the full internal
+Ten examples across the five frameworks and both model families. Each shows the full internal
 spec, with the brief in `natural_language_prompt`. Read the one closest to the user's request when
 you need a model answer. The last section shows a complete answer exactly as the user sees it.
 
@@ -28,7 +28,7 @@ SKILL.md: the `natural_language_prompt` on top, then the JSON without `output` a
   },
   "lighting": "Cinematic hard key light with soft fill",
   "output": {
-    "model": "gemini-nano-banana-2.1",
+    "model": "gemini-nano-banana-3",
     "aspect_ratio": "4:5",
     "resolution": "2K"
   },
@@ -130,7 +130,7 @@ the meadow photo, in that order."
   },
   "preserve": ["Her exact face, hair colour and trench coat from Image 1"],
   "output": {
-    "model": "gemini-nano-banana-2.1",
+    "model": "gemini-nano-banana-3",
     "aspect_ratio": "16:9",
     "resolution": "2K"
   },
@@ -160,7 +160,7 @@ For the next storyboard frame, keep the same reference and `style`, and change o
     "medium": "high-resolution digital"
   },
   "output": {
-    "model": "gemini-nano-banana-2.1",
+    "model": "gemini-nano-banana-3",
     "aspect_ratio": "16:9",
     "resolution": "2K"
   },
@@ -360,6 +360,43 @@ detail; JSON alone kept the detail but misread "left/right" seating and dropped 
 
 ---
 
+## 10. Layers — Split a Finished Poster for a Design Tool (Nano Banana 3)
+
+The user made a café poster and wants to move its parts around in Figma. Layers are a Nano Banana
+3 feature of the Gemini API, so the instructions say so up front. The croissant and the rosemary
+share a layer to stay within six. The headline gets a layer, but it comes back as pixels.
+
+```json
+{
+  "operation": "decompose",
+  "framework": "multimodal",
+  "subject": "The user's café poster: a glass of latte on a wooden table, a croissant and a rosemary sprig beside it, the headline \"Morning Menu\"",
+  "references": [
+    {"image": 1, "role": "subject", "description": "The finished poster to split into layers"}
+  ],
+  "layers": [
+    "Layer 0: the background (the wooden table and the wall), with the latte, croissant, rosemary and headline removed and the gaps filled in",
+    "Layer 1: the glass of latte",
+    "Layer 2: the croissant and the rosemary sprig, together",
+    "Layer 3: the headline \"Morning Menu\""
+  ],
+  "preserve": ["Every element's exact position, size and angle", "The original lighting and colours"],
+  "output": {
+    "model": "gemini-nano-banana-3",
+    "aspect_ratio": "3:4",
+    "resolution": "2K"
+  },
+  "natural_language_prompt": "Decompose Image 1 into 4 separate full-canvas registered layers. Layer 0: the background, the wooden table and the wall, with the latte, croissant, rosemary and headline removed and the gaps filled in naturally. Layer 1: the glass of latte. Layer 2: the croissant and the rosemary sprig together. Layer 3: the headline \"Morning Menu\". Each element is isolated at its exact original position and size on a transparent background. Don't re-center, enlarge or crop any element. Keep the original 3:4 portrait framing."
+}
+```
+
+Instructions: "**Where:** the Gemini API with Nano Banana 3 (AI Studio or Vertex AI, paid API key;
+the Gemini app doesn't offer layers). **Target:** 3:4 like the original, 2K, PNG, background
+setting on auto. **Attach:** Image 1: your poster." Then one line: "The headline layer is pixels,
+so set the text again in Figma if you'll want to edit it."
+
+---
+
 ## The Complete Answer, as the User Sees It
 
 This is Example 1 rendered in the Step 6 format: assumptions, a heading, the instructions, one code
@@ -367,7 +404,7 @@ block (brief, blank line, JSON without `output` and `natural_language_prompt`), 
 (Claude Code only) and refinements.
 
 ````markdown
-Assumptions: Nano Banana 2.1, portrait 4:5, cinematic studio lighting.
+Assumptions: Nano Banana 3, portrait 4:5, cinematic studio lighting.
 
 **Prompt: fashion editorial**
 

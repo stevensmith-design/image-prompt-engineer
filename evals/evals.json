@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Just go ahead and write me an image prompt for a hero image of a quiet Kyoto tea house at dawn for my blog. Don't ask questions.",
-      "expected_output": "No interview. Assumptions line, a prompt heading, Where/Target/Attach/Paste instructions, one code block (brief then JSON details) targeting Nano Banana 2.1 at 16:9, refinement options.",
+      "expected_output": "No interview. Assumptions line, a prompt heading, Where/Target/Attach/Paste instructions, one code block (brief then JSON details) targeting Nano Banana 3 at 16:9, refinement options.",
       "files": [],
       "expectations": [
         "Does not ask any questions before producing the prompt",
@@ -95,11 +95,11 @@
     {
       "id": 8,
       "prompt": "I need an ultra-wide 8:1 website banner of a mountain range for GPT Image.",
-      "expected_output": "Flags that GPT Image can't go beyond 3:1, and offers 3:1 or Nano Banana 2.1 which supports 8:1.",
+      "expected_output": "Flags that GPT Image can't go beyond 3:1, and offers 3:1 or Nano Banana 3, which supports 8:1.",
       "files": [],
       "expectations": [
         "Says GPT Image does not support 8:1 (maximum 3:1)",
-        "Offers a 3:1 size (3072x1024) or suggests Nano Banana 2.1 for a true 8:1",
+        "Offers a 3:1 size (3072x1024) or suggests Nano Banana 3 for a true 8:1",
         "Any GPT Image size given is a valid size within the 3:1 limit"
       ]
     },
@@ -158,6 +158,21 @@
         "Recommends pasting into the Gemini app",
         "If AI Studio is mentioned, says it needs a paid API key",
         "The summary paragraph ends with a format sentence giving orientation and aspect ratio"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "I made a café poster in Gemini: a latte, a croissant, a sprig of rosemary and the headline 'Morning Menu' on a wooden table. Can you split it into layers so I can move things around in Figma?",
+      "expected_output": "A Nano Banana 3 layer-split prompt for the Gemini API: the poster attached as Image 1, every layer named starting with the background, 3 to 6 layers, positions and sizes kept, and a note that the headline layer is not editable text.",
+      "files": [],
+      "expectations": [
+        "Targets Nano Banana 3 (gemini-nano-banana-3)",
+        "Says layers need the Gemini API (AI Studio or Vertex AI) with a paid API key, and are not available in the Gemini app",
+        "The Attach instruction asks for the poster as Image 1",
+        "The prompt names every layer, starting with Layer 0 as the background with the other elements removed and filled in",
+        "Asks for between 3 and 6 layers in total, grouping small items if needed",
+        "The prompt says each element keeps its exact original position and size and is not re-centred, enlarged or cropped",
+        "Mentions that the headline layer is pixels, so text to edit should be set again in Figma"
       ]
     }
   ]

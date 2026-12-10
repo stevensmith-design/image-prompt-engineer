@@ -27,7 +27,7 @@ from pathlib import Path
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 OPENAI_URL = "https://api.openai.com/v1/images"
-DEFAULT_MODELS = {"gemini": "gemini-nano-banana-2.1", "openai": "gpt-image-2.5-sunburst"}
+DEFAULT_MODELS = {"gemini": "gemini-nano-banana-3", "openai": "gpt-image-2.5-sunburst"}
 KEY_ENV = {"gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}
 
 # Aspect ratio -> GPT Image size. Edges are multiples of 16 and the long edge is at most 3x the short.
@@ -44,7 +44,8 @@ OPENAI_SIZES = {
 # Spec fields that are settings or derived output, not image content.
 NON_CONTENT_FIELDS = {"output", "natural_language_prompt"}
 
-TIMEOUT_SECONDS = 300
+# Google asks for at least 300 seconds; 8K and layer requests can take several minutes.
+TIMEOUT_SECONDS = 600
 
 
 def fail(message):
@@ -142,7 +143,11 @@ def gemini_request(args, prompt):
     else:
         body = {"model": args.model, "input": prompt}
 
-    response_format = {"type": "image", "mime_type": "image/jpeg"}
+    # Transparent backgrounds and layers come back as PNG (JPEG is refused for transparency).
+    png = args.background == "transparent" or args.layers
+    response_format = {"type": "image", "mime_type": "image/png" if png else "image/jpeg"}
+    if args.background:
+        response_format["background"] = args.background
     if args.aspect:
         response_format["aspect_ratio"] = args.aspect
     if args.resolution:
@@ -183,8 +188,12 @@ def run_gemini(args, prompt, key):
     images = find_images(response.get("output_image"), []) or find_images(response, [])
     if not images:
         fail("no image in the response:\n" + json.dumps(redact(response), indent=2)[:2000])
-    data, mime = images[-1]
     meta = {"interaction_id": response.get("id")}
+    if args.layers:
+        # A layer split returns one PNG per layer: keep them all. Untested against the live API:
+        # if interim "thought" images come back too, they are saved as extra files.
+        return meta, [(base64.b64decode(data), mime) for data, mime in images]
+    data, mime = images[-1]
     return meta, [(base64.b64decode(data), mime)]
 
 
@@ -263,12 +272,14 @@ def main():
     parser.add_argument("--send", choices=["combined", "prose", "json"], default="combined",
                         help="combined: summary then JSON details (default); prose: summary only; json: details only")
     parser.add_argument("--provider", choices=["gemini", "openai"], help="inferred from the model if omitted")
-    parser.add_argument("--model", help="model ID, e.g. gemini-nano-banana-2.1 or gpt-image-2.5-sunburst")
+    parser.add_argument("--model", help="model ID, e.g. gemini-nano-banana-3 or gpt-image-2.5-sunburst")
     parser.add_argument("--aspect", help="aspect ratio, e.g. 16:9 (if neither spec nor flag sets one, the API default applies)")
-    parser.add_argument("--resolution", help="Gemini only: 0.5K (Nano Banana 2 only), 1K, 2K or 4K")
+    parser.add_argument("--resolution", help="Gemini only: 0.5K (Nano Banana 2 only), 1K, 2K, 4K or 8K (Nano Banana 3 only)")
     parser.add_argument("--size", help="OpenAI only: WIDTHxHEIGHT or auto (overrides --aspect)")
     parser.add_argument("--quality", help="OpenAI only: auto, low, medium, high, xhigh, max")
-    parser.add_argument("--background", help="OpenAI only: auto, opaque or transparent")
+    parser.add_argument("--background", help="auto, opaque or transparent (OpenAI, or Gemini with Nano Banana 3)")
+    parser.add_argument("--layers", action="store_true",
+                        help="Gemini Nano Banana 3 only: save every layer of a layer split (set by operation \"decompose\")")
     parser.add_argument("--n", type=int, default=1, help="OpenAI only: number of images")
     parser.add_argument("--thinking", help="Gemini only: minimal, medium or high")
     parser.add_argument("--search", action="store_true", help="Gemini only: enable Google Search grounding")
@@ -302,6 +313,12 @@ def main():
     args.aspect = args.aspect or output.get("aspect_ratio")
     if args.provider == "gemini":
         args.resolution = args.resolution or output.get("resolution")
+        args.background = args.background or output.get("background")
+        args.layers = args.layers or spec.get("operation") == "decompose"
+        if (args.background or args.layers) and "nano-banana-3" not in args.model:
+            warn(f"background and layers need Nano Banana 3 (gemini-nano-banana-3), not {args.model}")
+        if args.layers and args.background not in (None, "auto"):
+            warn("for layers, leave background on auto: forcing it also changes Layer 0")
     else:
         # An explicit --aspect beats a size written in the spec.
         if not (cli_aspect and not cli_size):
@@ -317,8 +334,8 @@ def main():
             except ValueError:
                 pass
 
-    other = ("size", "quality", "background", "mask") if args.provider == "gemini" else \
-            ("resolution", "thinking", "search", "previous_id")
+    other = ("size", "quality", "mask") if args.provider == "gemini" else \
+            ("resolution", "thinking", "search", "previous_id", "layers")
     ignored = [name for name in other if getattr(args, name)]
     if args.provider == "gemini" and args.n != 1:
         ignored.append("n")
@@ -358,7 +375,7 @@ def main():
         "model": args.model,
         "prompt": prompt,
         "settings": {k: getattr(args, k) for k in ("aspect", "resolution", "size", "quality", "background", "thinking",
-                                                   "search", "previous_id", "send")
+                                                   "search", "previous_id", "layers", "send")
                      if getattr(args, k, None)},
         "n": args.n,
         "references": args.refs,

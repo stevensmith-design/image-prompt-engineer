@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2026-12-11
+
+Nano Banana 3, from the GitHub edition 1.2.0.
+
+- Nano Banana 3 is the default Nano Banana model, with notes on 8K output, transparent backgrounds
+  and layers. Both need the Gemini API with a paid key, not the Gemini app, and Claude says so.
+- Layer splits: ask Claude to split an image into layers and it writes a prompt that names each
+  layer (3 to 6), starting with the background, and keeps every element where it was. A new worked
+  example shows one.
+
 ## 1.0.2 — 2026-12-11
 
 For the directory review: no web addresses outside the README, changelog and licence.
