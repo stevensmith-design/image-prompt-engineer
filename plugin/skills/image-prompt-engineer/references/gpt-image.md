@@ -1,7 +1,7 @@
 # GPT Image (OpenAI)
 
 Last checked against OpenAI's image docs on 26 October 2026. Models change often: check
-https://developers.openai.com/api/docs/guides/image-prompting before relying on the limits below.
+OpenAI's current image-generation docs before relying on the limits below.
 
 ## Models
 
@@ -93,11 +93,3 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
 - **No web search in the Image API.** If the brief needs real-time data, look it up first (or ask the
   user), then write the facts into the prompt as plain description. In ChatGPT, the user can ask
   ChatGPT to search first in the same chat.
-
-## API notes
-
-- Generate: `POST https://api.openai.com/v1/images/generations` (JSON body: `model`, `prompt`,
-  `size`, `quality`, `background`, `n`).
-- Edit or use references: `POST https://api.openai.com/v1/images/edits` (multipart form, one
-  `image[]` field per input image, optional `mask`).
-- The response holds base64 images in `data[i].b64_json`.

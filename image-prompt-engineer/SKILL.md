@@ -483,7 +483,9 @@ like "same as before" drift.
 
 ## Credits
 
+<!-- github-only:start replace=credits -->
 The five frameworks and base formulas build on Google Cloud's
 [Ultimate prompting guide for Nano Banana](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana)
 and OpenAI's [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting).
+<!-- github-only:end -->
 Not affiliated with Google or OpenAI.

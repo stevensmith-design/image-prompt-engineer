@@ -1,7 +1,7 @@
 # Nano Banana (Google Gemini Image)
 
 Last checked against Google's Gemini API docs on 26 October 2026. Models change often: check
-https://ai.google.dev/gemini-api/docs/image-generation before relying on the limits below.
+Google's current Gemini image-generation docs before relying on the limits below.
 
 ## Models
 
@@ -41,12 +41,12 @@ All outputs carry a SynthID watermark.
 You usually won't know where the user pastes, so the prompt must work in all of these. The brief
 always carries the aspect ratio, and settings are a bonus where the tool has them.
 
-- **Gemini app** (gemini.google.com or the mobile app): paste the prompt and send. The app has no
+- **Gemini app** (on the web or the mobile app): paste the prompt and send. The app has no
   aspect ratio or resolution setting and may choose the model itself, so the brief must end with the
   aspect ratio ("Wide 16:9 landscape format."). Don't promise a specific model or resolution here.
   For text-heavy images, tell the user that results may vary with the model the app uses. This is
   the free option and the default to recommend.
-- **Google AI Studio** (aistudio.google.com): pick the model, aspect ratio and resolution in the
+- **Google AI Studio** (in a web browser): pick the model, aspect ratio and resolution in the
   settings panel, then paste the prompt. Best for control, but image generation needs a paid API
   key with billing enabled (the free tier has no image quota). Mention it only as the option for
   users who already have one.

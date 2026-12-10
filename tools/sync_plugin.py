@@ -102,6 +102,28 @@ ALLOWLIST = [
     # {"file": "README.md", "text": "...exact sentence...", "why": "..."},
 ]
 
+# The portal's word check: no web addresses, bare domains, emails, download/install wording,
+# variables, agent files, hook names, CLI options, character codes or odd links anywhere in plugin/,
+# except in the files below and in plugin.json's link fields. It matches words, so prose can trip it.
+ADDRESS_EXEMPT_FILES = {"README.md", "CHANGELOG.md", "LICENSE.md"}
+PLUGIN_JSON_LINK_FIELDS = {"homepage", "repository", "url", "documentationUrl", "supportUrl",
+                           "privacyPolicyUrl", "icon"}
+TLDS = r"com|org|net|dev|io|ai|app|co|so|sh|me|gg|xyz|google|gov|edu|uk|jp|de|fr|us|info|biz|cloud|tech|site"
+ADDRESS_RULES = [
+    ("web address", r"(?i)\b(?:https?|ftp)://|\bwww\."),
+    ("bare domain", rf"(?i)\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:{TLDS})\b(?![-\w])"),
+    ("email address", r"[\w.+-]+@[\w-]+\.[\w.]+"),
+    ("download", r"(?i)\bdownload"),
+    ("install", r"(?i)\binstall"),
+    ("variable", r"\$\{?[A-Za-z_][A-Za-z0-9_.]*\}?"),
+    ("agent file", r"(?i)\b(?:CLAUDE|AGENTS|GEMINI)\.md\b"),
+    ("hook name", r"\b(?:SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|SubagentStop|PreCompact)\b"),
+    ("CLI option", r"(?<![\w-])--[a-zA-Z][\w-]*"),
+    ("character code", r"&#x?[0-9a-fA-F]+;"),
+    ("code that looks like an address", r"\bwindow\.(?:top|location|parent)\b"),
+    ("link with a space in its target", r"\]\([^)]*\s[^)]*\)"),
+]
+
 SHELL_LANGS = {"sh", "bash", "zsh", "shell", "console", "terminal", "powershell", "ps1", "cmd", "bat", "fish"}
 SHELL_LINE_RE = re.compile(
     r"^\s*(\$|>|#!|sudo\b|cd\b|ls\b|cp\b|mv\b|rm\b|mkdir\b|chmod\b|git\b|pip3?\b|python3?\b|node\b|npm\b|npx\b|"
@@ -345,6 +367,28 @@ def check_forbidden(texts, failures):
                 line_no = text.count("\n", 0, m.start()) + 1
                 line = text.split("\n")[line_no - 1].strip()
                 failures.append(f"forbidden text {label!r}: plugin/{rel}:{line_no}: {line[:120]}")
+        if rel in ADDRESS_EXEMPT_FILES:
+            continue
+        if rel == ".claude-plugin/plugin.json":
+            try:
+                data = json.loads(text)
+            except json.JSONDecodeError:
+                continue  # reported by load_plugin_json
+            text = json.dumps(strip_link_fields(data), indent=1, ensure_ascii=False)
+        for label, pattern in ADDRESS_RULES:
+            for m in re.finditer(pattern, text):
+                line_no = text.count("\n", 0, m.start()) + 1
+                failures.append(f"directory word check ({label}): plugin/{rel}:{line_no}: {m.group(0)!r} in "
+                                f"{text.split(chr(10))[line_no - 1].strip()[:100]}")
+
+
+def strip_link_fields(value):
+    """plugin.json without its link fields (homepage, url, ...), which may hold web addresses."""
+    if isinstance(value, dict):
+        return {k: strip_link_fields(v) for k, v in value.items() if k not in PLUGIN_JSON_LINK_FIELDS}
+    if isinstance(value, list):
+        return [strip_link_fields(v) for v in value]
+    return value
 
 
 def check_readme(texts, failures):

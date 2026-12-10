@@ -1,0 +1,1 @@
+- **Google AI Studio** (in a web browser): pick the model, aspect ratio and resolution in the

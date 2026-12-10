@@ -1,0 +1,1 @@
+- **Gemini app** (on the web or the mobile app): paste the prompt and send. The app has no

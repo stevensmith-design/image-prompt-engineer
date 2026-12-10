@@ -1,7 +1,9 @@
 # GPT Image (OpenAI)
 
 Last checked against OpenAI's image docs on 26 October 2026. Models change often: check
+<!-- github-only:start replace=gpt-image-docs -->
 https://developers.openai.com/api/docs/guides/image-prompting before relying on the limits below.
+<!-- github-only:end -->
 
 ## Models
 
@@ -97,6 +99,7 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
   user), then write the facts into the prompt as plain description. In ChatGPT, the user can ask
   ChatGPT to search first in the same chat.
 
+<!-- github-only:start -->
 ## API notes
 
 - Generate: `POST https://api.openai.com/v1/images/generations` (JSON body: `model`, `prompt`,
@@ -104,3 +107,4 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
 - Edit or use references: `POST https://api.openai.com/v1/images/edits` (multipart form, one
   `image[]` field per input image, optional `mask`).
 - The response holds base64 images in `data[i].b64_json`.
+<!-- github-only:end -->

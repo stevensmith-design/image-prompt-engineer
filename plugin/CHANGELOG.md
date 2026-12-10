@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 — 2026-12-11
+
+For the directory review: no web addresses outside the README, changelog and licence.
+
+- The skill and its reference notes name the Gemini app, AI Studio and the source guides without
+  web addresses, and no longer list OpenAI's API endpoints.
+- The privacy page points to the support link on the listing instead of a web address.
+
 ## 1.0.1 — 2026-12-03
 
 Updated from the GitHub edition. Changed files:

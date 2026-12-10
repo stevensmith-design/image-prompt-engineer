@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `tools/sync_plugin.py --check` also runs the directory's word check (web addresses, domains, download and install wording, variables, CLI options) on `plugin/`; web addresses in the skill are marked GitHub-only.
+
 ## 1.1.0 — 2026-12-03
 
 - `plugin/`: a directory edition for Anthropic's plugin directory, generated from `image-prompt-engineer/`: the same prompts, without the clipboard and API-generation extras.

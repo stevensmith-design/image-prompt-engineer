@@ -414,8 +414,8 @@ This edition writes prompts only. It never calls an image API and never runs scr
 
 If the user asks you to generate the image for them, say so in one line, and point them to the
 paste-ready prompt above: they paste it into the Gemini app or ChatGPT and get the image there. If
-they use Claude Code and want generation from Claude, mention that the GitHub edition
-(https://github.com/stevensmith-design/image-prompt-engineer) has an optional generation script.
+they use Claude Code and want generation from Claude, mention that the GitHub edition of this
+skill, linked from this plugin's listing, has an optional generation script.
 
 ---
 
@@ -438,7 +438,6 @@ like "same as before" drift.
 
 ## Credits
 
-The five frameworks and base formulas build on Google Cloud's
-[Ultimate prompting guide for Nano Banana](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana)
-and OpenAI's [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting).
+The five frameworks and base formulas build on Google Cloud's Ultimate prompting guide for Nano
+Banana and OpenAI's image prompting guide.
 Not affiliated with Google or OpenAI.

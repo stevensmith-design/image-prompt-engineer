@@ -16,5 +16,5 @@ it does with your information. In short: nothing.
   under Google's or OpenAI's terms.
 - **Not for children.** The plugin is not directed at people under 18.
 
-Questions: open an issue at
-[github.com/stevensmith-design/image-prompt-engineer/issues](https://github.com/stevensmith-design/image-prompt-engineer/issues).
+Questions: open an issue in the plugin's GitHub repository, using the support link on this
+plugin's listing.
