@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `plugin/`: the icon moves to the plugin root, where Anthropic's directory reads it; `--check` fails on any file other than `plugin.json` in `plugin/.claude-plugin/`.
+
 ## 1.2.0 — 2026-12-11
 
 - Nano Banana 3 (`gemini-nano-banana-3`) is the new default Nano Banana model, with 8K output, transparent backgrounds and layers. Its reference notes cover both, and say they need the Gemini API, not the Gemini app.

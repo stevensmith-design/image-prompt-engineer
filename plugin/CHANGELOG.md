@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-11
+
+- The icon moves to the plugin root (`icon.png`), where the directory looks for it, so the listing
+  shows it instead of a placeholder. No change to the skill.
+
 ## 1.1.0 — 2026-12-11
 
 Nano Banana 3, from the GitHub edition 1.2.0.

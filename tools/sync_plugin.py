@@ -321,6 +321,8 @@ def check_files_and_sizes(failures):
         if p.name == ".DS_Store":
             failures.append(f".DS_Store not allowed: plugin/{rel}")
             continue
+        if rel.startswith(".claude-plugin/") and rel != ".claude-plugin/plugin.json":
+            failures.append(f"only plugin.json goes in .claude-plugin/; move it to the plugin root: plugin/{rel}")
         if p.suffix.lower() not in ALLOWED_EXTENSIONS:
             failures.append(f"file type not allowed (only .md, .json, .png): plugin/{rel}")
         if p.suffix.lower() in IMAGE_EXTENSIONS:

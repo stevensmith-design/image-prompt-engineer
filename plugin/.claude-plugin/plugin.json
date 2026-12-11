@@ -1,14 +1,14 @@
 {
   "name": "image-prompt-engineer",
   "displayName": "Image Prompt Engineer: detailed AI image prompts",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Writes detailed AI image prompts for you: a plain-language brief plus structured JSON details, ready to paste into the Gemini app (Nano Banana) or ChatGPT (GPT Image). No setup, no API key.",
   "author": { "name": "Steven Smith", "url": "https://stevensmith.dev" },
   "homepage": "https://github.com/stevensmith-design/image-prompt-engineer",
   "repository": "https://github.com/stevensmith-design/image-prompt-engineer",
   "license": "MIT",
   "keywords": ["image-prompts", "prompt-engineering", "text-to-image", "json-prompt", "nano-banana", "gemini", "gpt-image", "chatgpt"],
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./icon.png",
   "documentationUrl": "https://github.com/stevensmith-design/image-prompt-engineer/blob/main/plugin/README.md",
   "supportUrl": "https://github.com/stevensmith-design/image-prompt-engineer/issues",
   "privacyPolicyUrl": "https://github.com/stevensmith-design/image-prompt-engineer/blob/main/plugin/PRIVACY.md"
