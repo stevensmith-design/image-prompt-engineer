@@ -170,14 +170,22 @@ More worked examples: [`references/examples.md`](image-prompt-engineer/reference
 
 ## Install
 
-[`plugin/`](plugin) is the edition for Anthropic's plugin directory, generated from `image-prompt-engineer/`; the steps below are for this GitHub edition.
+**Claude Code, from Anthropic's plugin directory**
 
-**Claude Code**
+Install it from its [listing in Anthropic's plugin directory](https://claude.ai/plugins/id/dbcf1f20-8597-49d5-976b-2da0f4762af9%40anthropic-plugin-directory).
+You get the skill only, and updates come through the directory. This edition leaves out the
+clipboard copy and the image-generation script: for those, use the GitHub edition below. (It's
+built from the [`plugin/`](plugin) folder, which is generated from `image-prompt-engineer/`.)
+
+**Claude Code, GitHub edition**
 
 ```bash
 git clone https://github.com/stevensmith-design/image-prompt-engineer.git
 cp -r image-prompt-engineer/image-prompt-engineer ~/.claude/skills/
 ```
+
+Only the inner `image-prompt-engineer` folder is the skill. The rest of the repo (this README,
+the example images, evals and tooling) isn't needed once it's copied.
 
 **Claude.ai and Claude Desktop**
 
