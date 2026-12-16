@@ -74,12 +74,12 @@ or the `web_search` field: get the facts first (look them up if you can, or ask 
 them ask ChatGPT to search in the same chat), then write those facts into a text-to-image prompt
 as plain description. See `references/gpt-image.md`.
 
-<!-- github-only:start -->
+<!-- github-only:start replace=skill-layers-intro -->
 **Layers and transparent cut-outs** aren't a separate framework. They're Nano Banana 3 features of
 the Gemini API, not the Gemini app. A layer split takes the user's image as its input (Multimodal).
 See "Layers and transparent backgrounds" in `references/nano-banana.md`.
-
 <!-- github-only:end -->
+
 ---
 
 ## Step 3 — Prompt First, Questions After
@@ -150,9 +150,7 @@ The JSON has two kinds of fields:
 
 ```json
 {
-<!-- github-only:start replace=skill-operation -->
   "operation": "generate | edit | decompose",
-<!-- github-only:end -->
   "framework": "text-to-image | multimodal | web-search | text-rendering | creative-director",
 
   "subject": "Concrete noun-based description of the primary subject",
@@ -230,13 +228,11 @@ The JSON has two kinds of fields:
 
   "preserve": ["Elements that must not change in an edit, e.g. the face, the logo, the camera angle"],
 
-<!-- github-only:start -->
   "layers": [
     "Layer 0: the background, with the foreground elements removed and the gaps filled in",
     "Layer 1: one element to isolate, e.g. the coffee glass"
   ],
 
-<!-- github-only:end -->
   "output": {
     "model": "gemini-nano-banana-3 | gpt-image-2.5-sunburst | ...",
     "aspect_ratio": "16:9",
@@ -260,10 +256,8 @@ Use only the `output` keys that apply to the target model.
 - **Text in more than one language:** split each line into `parts` and add a `rule` saying all
   parts appear together. A single mixed string like "醤油ラーメン Shoyu Ramen ¥950" lets the model drop
   one language.
-<!-- github-only:start -->
 - **Layers (Nano Banana 3):** set `operation` to `decompose`, make the user's image reference 1,
   and list every layer in `layers`, starting with Layer 0, the background: 3 to 6 layers in total.
-<!-- github-only:end -->
 
 ---
 
@@ -307,9 +301,7 @@ and let the JSON hold the rest. Anything stated in both must say the same thing.
   shallow-focus portrait look, not exact optics.
 - **Always close with the format.** The brief's last sentence is the orientation and aspect ratio,
   in this pattern: "Wide 16:9 landscape format.", "Portrait 4:5 format.", "Square 1:1 format.",
-<!-- github-only:start replace=skill-closing-format -->
-  "Ultra-wide 21:9 format." For a transparent background (GPT Image, or Nano Banana 3 through the API), say so in the same closing
-<!-- github-only:end -->
+  "Ultra-wide 21:9 format." For a transparent background (GPT Image, or Nano Banana 3), say so in the same closing
   line: "Transparent background. Square 1:1 format." For an edit that keeps the original frame,
   close with "Keep the original 3:2 landscape framing."
 
@@ -495,7 +487,7 @@ After delivering the prompt, offer these refinement paths:
 3. **Style transfer:** "Share a reference image and I'll write a prompt that applies its style."
 4. **Localization:** "Want a version with the text in another language?"
 5. **Other model:** "Want the same image prompted for the other model, to compare?"
-<!-- github-only:start -->
+<!-- github-only:start replace=skill-refine-layers -->
 6. **Layers (Nano Banana 3):** "Want it split into layers you can move around in a design tool?
    That needs the Gemini API with a paid key."
 <!-- github-only:end -->

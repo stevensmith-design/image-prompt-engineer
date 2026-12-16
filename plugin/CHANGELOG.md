@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.7 — unreleased
+
+- Layer splits and transparent cut-outs are back, as prompts: Claude writes a prompt that names each
+  layer (3 to 6), starting with the background, and keeps every element where it was. The
+  instructions point to Google AI Studio, since the Gemini app doesn't offer layers. A worked
+  example shows one.
+
 ## 1.1.6 — 2026-12-17
 
 - The icon is back to exactly the file in the listing, unchanged since 1.0.2: the directory takes

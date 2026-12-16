@@ -9,9 +9,7 @@ https://ai.google.dev/gemini-api/docs/image-generation before relying on the lim
 
 | Model | ID | Use it when |
 |---|---|---|
-<!-- github-only:start replace=nano-banana-3-row -->
 | **Nano Banana 3** (default) | `gemini-nano-banana-3` | Almost everything. Google's recommended model for new work, and the only one with 8K, transparent backgrounds and layers. |
-<!-- github-only:end -->
 | Nano Banana 2.1 | `gemini-nano-banana-2.1` | The previous default. Use it when the user asks for it. |
 | Nano Banana Pro | `gemini-3-pro-image` | Style reference images (the only model with a style role), professional typography, or the user asks for Pro. |
 | Nano Banana 2 | `gemini-3.1-flash-image` | The user needs 0.5K (512px) output. Previous generation. |
@@ -27,7 +25,7 @@ https://ai.google.dev/gemini-api/docs/image-generation before relying on the lim
 | Reference images (max 14 total) | 10 objects + 4 characters | 10 objects + 4 characters | 6 objects + 5 characters + 3 style | 10 objects + 4 characters | 14 objects |
 | Search grounding | Web + image search | Web + image search | Web search | Web + image search | No |
 | Thinking levels | minimal, medium, high (default medium) | minimal, medium, high (default medium) | Always on | minimal, high (default minimal) | minimal, high |
-<!-- github-only:start -->
+<!-- github-only:start replace=nano-banana-layers-row -->
 | Transparent backgrounds and layers | Yes, through the API | No | No | No | No |
 <!-- github-only:end -->
 
@@ -95,17 +93,20 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
 - **Localization:** Nano Banana can translate text in place. Ask for "the same design with the text
   translated into Japanese", and check the output with a native speaker before using it.
 
-<!-- github-only:start -->
 ## Layers and transparent backgrounds (Nano Banana 3)
 
+<!-- github-only:start replace=nano-banana-layers-intro -->
 Both are Nano Banana 3 features that Google documents for the Gemini API (`v1beta`) only, not for
 the Gemini app. Point the user to the API (AI Studio or Vertex AI, with a paid API key), and don't
 promise a real transparent file or separate layers from the Gemini app.
+<!-- github-only:end -->
 
-**Transparent background:** set `background` to `transparent` (PNG output; JPEG is refused). In the
-prompt, say "isolated on a transparent background". Don't write "checkerboard", "white
-background", "black background" or "solid background": the model draws them. For glass, smoke or
-hair, describe the soft edge ("semi-transparent in the alpha channel").
+**Transparent background:** in the prompt, say "isolated on a transparent background". Don't write
+"checkerboard", "white background", "black background" or "solid background": the model draws
+them. For glass, smoke or hair, describe the soft edge ("semi-transparent in the alpha channel").
+<!-- github-only:start -->
+In the API, set `background` to `transparent` (PNG output; JPEG is refused).
+<!-- github-only:end -->
 
 **Layers:** Nano Banana 3 splits an existing image into 3 to 6 full-canvas PNG layers in one
 request. Layer 0 is the background, with the foreground removed and the gaps filled in. Each other
@@ -118,17 +119,23 @@ prompt first, then the layer prompt for the result.
 - Group small items into one layer so the total stays between 3 and 6.
 - Say every element stays at its exact original position and size, and that nothing is
   re-centred, enlarged or cropped.
-- Match the source image's aspect ratio. Use PNG output and leave `background` on `auto`.
+- Match the source image's aspect ratio.
+<!-- github-only:start -->
+- In the API, use PNG output and leave `background` on `auto`.
+<!-- github-only:end -->
 - Layer 0 is redrawn across the whole frame, so its pixels can shift slightly. Layers are pixels:
   text in a layer isn't editable, so suggest setting text the user will change in their design
   tool instead.
+<!-- github-only:start replace=nano-banana-slow -->
 - Google's examples use thinking `medium` or `high`. Expect a slow response, up to several minutes.
+<!-- github-only:end -->
 
 Pattern: "Decompose Image 1 into 4 separate full-canvas registered layers. Layer 0: the background,
 with [elements] removed and the gaps filled in. Layer 1: [element]. Layer 2: ... Each element is
 isolated at its exact original position and size on a transparent background. Don't re-center,
 enlarge or crop any element."
 
+<!-- github-only:start -->
 **Editable SVG:** the API can also return a layered SVG with live, editable text, as a task setting
 rather than a prompt. Mention it only to users on the API who need editable vector text.
 

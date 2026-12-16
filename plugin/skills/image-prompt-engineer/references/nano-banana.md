@@ -7,7 +7,7 @@ Google's current Gemini image-generation docs before relying on the limits below
 
 | Model | ID | Use it when |
 |---|---|---|
-| **Nano Banana 3** (default) | `gemini-nano-banana-3` | Almost everything. Google's recommended model for new work, and the only one with 8K. |
+| **Nano Banana 3** (default) | `gemini-nano-banana-3` | Almost everything. Google's recommended model for new work, and the only one with 8K, transparent backgrounds and layers. |
 | Nano Banana 2.1 | `gemini-nano-banana-2.1` | The previous default. Use it when the user asks for it. |
 | Nano Banana Pro | `gemini-3-pro-image` | Style reference images (the only model with a style role), professional typography, or the user asks for Pro. |
 | Nano Banana 2 | `gemini-3.1-flash-image` | The user needs 0.5K (512px) output. Previous generation. |
@@ -23,6 +23,7 @@ Google's current Gemini image-generation docs before relying on the limits below
 | Reference images (max 14 total) | 10 objects + 4 characters | 10 objects + 4 characters | 6 objects + 5 characters + 3 style | 10 objects + 4 characters | 14 objects |
 | Search grounding | Web + image search | Web + image search | Web search | Web + image search | No |
 | Thinking levels | minimal, medium, high (default medium) | minimal, medium, high (default medium) | Always on | minimal, high (default minimal) | minimal, high |
+| Transparent backgrounds and layers | Yes, not in the Gemini app | No | No | No | No |
 
 **Aspect ratios:** `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`. Nano
 Banana 3, 2.1 and 2 also support the extreme ratios `1:4`, `4:1`, `1:8`, `8:1`.
@@ -52,7 +53,8 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
 - **Google AI Studio** (in a web browser): pick the model, aspect ratio and resolution in the
   settings panel, then paste the prompt. Best for control, but image generation needs a paid API
   key with billing enabled (the free tier has no image quota). Mention it only as the option for
-  users who already have one.
+  users who already have one, or when the user asks for layers or a true transparent background
+  (see below).
 - **API / Vertex AI**: send the prompt as `input`, and set `aspect_ratio` and `image_size` in
   `response_format`.
 
@@ -77,3 +79,35 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
   `tools: [{"type": "google_search"}]`. Not available on 2 Lite.
 - **Localization:** Nano Banana can translate text in place. Ask for "the same design with the text
   translated into Japanese", and check the output with a native speaker before using it.
+
+## Layers and transparent backgrounds (Nano Banana 3)
+
+Both are Nano Banana 3 features that the Gemini app doesn't offer. In the instructions, point the
+user to Google AI Studio with Nano Banana 3, and don't promise a real transparent file or separate
+layers from the Gemini app.
+
+**Transparent background:** in the prompt, say "isolated on a transparent background". Don't write
+"checkerboard", "white background", "black background" or "solid background": the model draws
+them. For glass, smoke or hair, describe the soft edge ("semi-transparent in the alpha channel").
+
+**Layers:** Nano Banana 3 splits an existing image into 3 to 6 full-canvas PNG layers in one
+request. Layer 0 is the background, with the foreground removed and the gaps filled in. Each other
+layer is one element on a transparent canvas, at its original position and size, so the layers
+stack back into the original. It works on an attached image: for a new image, write the image
+prompt first, then the layer prompt for the result.
+
+- Name every layer, in order, starting with "Layer 0: the background". Don't just ask to "split
+  into layers".
+- Group small items into one layer so the total stays between 3 and 6.
+- Say every element stays at its exact original position and size, and that nothing is
+  re-centred, enlarged or cropped.
+- Match the source image's aspect ratio.
+- Layer 0 is redrawn across the whole frame, so its pixels can shift slightly. Layers are pixels:
+  text in a layer isn't editable, so suggest setting text the user will change in their design
+  tool instead.
+- Expect a slow response, up to several minutes.
+
+Pattern: "Decompose Image 1 into 4 separate full-canvas registered layers. Layer 0: the background,
+with [elements] removed and the gaps filled in. Layer 1: [element]. Layer 2: ... Each element is
+isolated at its exact original position and size on a transparent background. Don't re-center,
+enlarge or crop any element."

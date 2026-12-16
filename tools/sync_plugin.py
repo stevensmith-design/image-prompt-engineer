@@ -54,8 +54,7 @@ IGNORED_DIRS = {"__pycache__"}
 # The frontmatter description is YAML, where markers can't go, so its GitHub-only sentence is
 # removed as an exact string. If the description is rewritten, the sync fails until this is updated.
 FRONTMATTER_REMOVALS = {
-    "SKILL.md": [" Optionally generates the image through an API when the user has a key.",
-                 " (including splitting an image made with them into layers, or a transparent cut-out)"],
+    "SKILL.md": [" Optionally generates the image through an API when the user has a key."],
 }
 
 START_RE = re.compile(r"^\s*<!--\s*github-only:start(?:\s+replace=([A-Za-z0-9_-]+))?\s*-->\s*$")

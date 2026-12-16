@@ -1,6 +1,6 @@
 # Worked Examples
 
-Nine examples across the five frameworks and both model families. Each shows the full internal
+Ten examples across the five frameworks and both model families. Each shows the full internal
 spec, with the brief in `natural_language_prompt`. Read the one closest to the user's request when
 you need a model answer. The last section shows a complete answer exactly as the user sees it.
 
@@ -357,6 +357,42 @@ detail; JSON alone kept the detail but misread "left/right" seating and dropped 
   "natural_language_prompt": "A cinematic film still of a late-night ramen stall in a narrow Tokyo alley in heavy rain, warm lantern light against the cold blue night. An elderly chef works behind the counter, facing two customers who sit side by side on adjacent stools on the same side of the counter: a young woman in a yellow raincoat and a tired salaryman. A hanging wooden menu board lists three dishes, and every line shows the Japanese name, the English name and the price together. A red paper lantern reads \"ラーメン\". Only the menu and lantern have readable text. Follow the details below exactly. Wide 16:9 landscape format."
 }
 ```
+
+---
+
+## 10. Layers — Split a Finished Poster for a Design Tool (Nano Banana 3)
+
+The user made a café poster and wants to move its parts around in Figma. The Gemini app doesn't
+offer layers, so the instructions say so up front. The croissant and the rosemary share a layer to
+stay within six. The headline gets a layer, but it comes back as pixels.
+
+```json
+{
+  "operation": "decompose",
+  "framework": "multimodal",
+  "subject": "The user's café poster: a glass of latte on a wooden table, a croissant and a rosemary sprig beside it, the headline \"Morning Menu\"",
+  "references": [
+    {"image": 1, "role": "subject", "description": "The finished poster to split into layers"}
+  ],
+  "layers": [
+    "Layer 0: the background (the wooden table and the wall), with the latte, croissant, rosemary and headline removed and the gaps filled in",
+    "Layer 1: the glass of latte",
+    "Layer 2: the croissant and the rosemary sprig, together",
+    "Layer 3: the headline \"Morning Menu\""
+  ],
+  "preserve": ["Every element's exact position, size and angle", "The original lighting and colours"],
+  "output": {
+    "model": "gemini-nano-banana-3",
+    "aspect_ratio": "3:4",
+    "resolution": "2K"
+  },
+  "natural_language_prompt": "Decompose Image 1 into 4 separate full-canvas registered layers. Layer 0: the background, the wooden table and the wall, with the latte, croissant, rosemary and headline removed and the gaps filled in naturally. Layer 1: the glass of latte. Layer 2: the croissant and the rosemary sprig together. Layer 3: the headline \"Morning Menu\". Each element is isolated at its exact original position and size on a transparent background. Don't re-center, enlarge or crop any element. Keep the original 3:4 portrait framing."
+}
+```
+
+Instructions: "**Where:** Google AI Studio with Nano Banana 3 (the Gemini app doesn't offer
+layers). **Target:** 3:4 like the original, 2K. **Attach:** Image 1: your poster." Then one line:
+"The headline layer is pixels, so set the text again in Figma if you'll want to edit it."
 
 ---
 

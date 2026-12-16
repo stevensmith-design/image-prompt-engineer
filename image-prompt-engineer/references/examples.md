@@ -1,8 +1,6 @@
 # Worked Examples
 
-<!-- github-only:start replace=examples-count -->
 Ten examples across the five frameworks and both model families. Each shows the full internal
-<!-- github-only:end -->
 spec, with the brief in `natural_language_prompt`. Read the one closest to the user's request when
 you need a model answer. The last section shows a complete answer exactly as the user sees it.
 
@@ -362,12 +360,13 @@ detail; JSON alone kept the detail but misread "left/right" seating and dropped 
 
 ---
 
-<!-- github-only:start -->
 ## 10. Layers — Split a Finished Poster for a Design Tool (Nano Banana 3)
 
+<!-- github-only:start replace=example-10-intro -->
 The user made a café poster and wants to move its parts around in Figma. Layers are a Nano Banana
 3 feature of the Gemini API, so the instructions say so up front. The croissant and the rosemary
 share a layer to stay within six. The headline gets a layer, but it comes back as pixels.
+<!-- github-only:end -->
 
 ```json
 {
@@ -393,14 +392,15 @@ share a layer to stay within six. The headline gets a layer, but it comes back a
 }
 ```
 
+<!-- github-only:start replace=example-10-instructions -->
 Instructions: "**Where:** the Gemini API with Nano Banana 3 (AI Studio or Vertex AI, paid API key;
 the Gemini app doesn't offer layers). **Target:** 3:4 like the original, 2K, PNG, background
 setting on auto. **Attach:** Image 1: your poster." Then one line: "The headline layer is pixels,
 so set the text again in Figma if you'll want to edit it."
+<!-- github-only:end -->
 
 ---
 
-<!-- github-only:end -->
 ## The Complete Answer, as the User Sees It
 
 This is Example 1 rendered in the Step 6 format: assumptions, a heading, the instructions, one code
