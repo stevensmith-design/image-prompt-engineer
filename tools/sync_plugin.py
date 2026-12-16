@@ -339,6 +339,7 @@ def check_png_chunks(p, rel, failures):
 
 def check_files_and_sizes(failures):
     total, largest, texts = 0, (None, -1), {}
+    images = []
     for p in plugin_files():
         rel = p.relative_to(PLUGIN).as_posix()
         if p.is_symlink():
@@ -357,6 +358,7 @@ def check_files_and_sizes(failures):
             failures.append(f"file type not allowed (only .md, .json, .png): plugin/{rel}")
         if p.suffix.lower() in IMAGE_EXTENSIONS:
             check_png_chunks(p, rel, failures)
+            images.append(p.name)
             continue
         size = p.stat().st_size
         total += size
@@ -365,6 +367,14 @@ def check_files_and_sizes(failures):
         if size >= MAX_FILE_TEXT:
             failures.append(f"file too large: plugin/{rel} is {size} bytes (limit: under {MAX_FILE_TEXT})")
         texts[rel] = p.read_text(encoding="utf-8", errors="replace")
+    # The directory refuses a version whose text names a bundled image (in backticks, a code block, a
+    # command or a script) as a file the plugin could run. Only plugin.json's icon field may name it.
+    for rel, text in texts.items():
+        if rel == ".claude-plugin/plugin.json":
+            continue
+        for name in images:
+            if name in text:
+                failures.append(f"plugin/{rel} names the image {name!r}; describe it in words instead")
     if total >= MAX_TOTAL_TEXT:
         failures.append(f"text too large: {total} bytes in total (limit: under {MAX_TOTAL_TEXT})")
     print(f"size: {total} bytes of text in total (limit {MAX_TOTAL_TEXT}); "

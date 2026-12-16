@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5 — 2026-12-17
+
+- The changelog no longer names the icon file, so the directory's review doesn't take it for a file
+  the plugin runs. No change to the skill.
+
 ## 1.1.4 — 2026-12-17
 
 - Layer splits and transparent backgrounds come out of this edition: they work only through
@@ -13,12 +18,12 @@
 
 ## 1.1.2 — 2026-12-16
 
-- The icon moves back to `.claude-plugin/icon.png`, where the directory's review asks for it, so it
+- The icon moves back next to the plugin settings, where the directory's review asks for it, so it
   is kept apart from the skill files. No change to the skill.
 
 ## 1.1.1 — 2026-12-11
 
-- The icon moves to the plugin root (`icon.png`), where the directory looks for it, so the listing
+- The icon moves to the top folder of the plugin, where the directory looks for it, so the listing
   shows it instead of a placeholder. No change to the skill.
 
 ## 1.1.0 — 2026-12-11
