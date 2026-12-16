@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3 — 2026-12-17
+
+- The icon is a plain PNG: the embedded content-credentials (C2PA) data block is removed. The
+  picture is unchanged. No change to the skill.
+
 ## 1.1.2 — 2026-12-16
 
 - The icon moves back to `.claude-plugin/icon.png`, where the directory's review asks for it, so it

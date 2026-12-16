@@ -311,6 +311,31 @@ def plugin_files():
     return sorted(entries)
 
 
+# Only the picture: no metadata such as C2PA content credentials (caBX), text or EXIF. The directory
+# refused the icon while it carried a C2PA block.
+PNG_ALLOWED_CHUNKS = {b"IHDR", b"PLTE", b"IDAT", b"IEND", b"tRNS"}
+
+
+def check_png_chunks(p, rel, failures):
+    data = p.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        failures.append(f"not a PNG file: plugin/{rel}")
+        return
+    i, extra = 8, []
+    while i + 8 <= len(data):
+        n = int.from_bytes(data[i:i + 4], "big")
+        kind = data[i + 4:i + 8]
+        if kind not in PNG_ALLOWED_CHUNKS:
+            extra.append(kind.decode("latin-1"))
+        i += 12 + n
+        if kind == b"IEND":
+            break
+    if i != len(data):
+        failures.append(f"data after the end of the PNG: plugin/{rel}")
+    if extra:
+        failures.append(f"PNG carries metadata ({', '.join(extra)}); keep only the picture: plugin/{rel}")
+
+
 def check_files_and_sizes(failures):
     total, largest, texts = 0, (None, -1), {}
     for p in plugin_files():
@@ -330,6 +355,7 @@ def check_files_and_sizes(failures):
         if p.suffix.lower() not in ALLOWED_EXTENSIONS:
             failures.append(f"file type not allowed (only .md, .json, .png): plugin/{rel}")
         if p.suffix.lower() in IMAGE_EXTENSIONS:
+            check_png_chunks(p, rel, failures)
             continue
         size = p.stat().st_size
         total += size
