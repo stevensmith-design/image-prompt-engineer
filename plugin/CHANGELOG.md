@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 — 2026-12-16
+
+- The icon moves back to `.claude-plugin/icon.png`, where the directory's review asks for it, so it
+  is kept apart from the skill files. No change to the skill.
+
 ## 1.1.1 — 2026-12-11
 
 - The icon moves to the plugin root (`icon.png`), where the directory looks for it, so the listing

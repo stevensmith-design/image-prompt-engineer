@@ -3,7 +3,7 @@
 ## Unreleased
 
 - README: Install now offers the plugin from Anthropic's plugin directory, alongside the GitHub edition.
-- `plugin/`: the icon moves to the plugin root, where Anthropic's directory reads it; `--check` fails on any file other than `plugin.json` in `plugin/.claude-plugin/`.
+- `plugin/`: the icon goes back to `plugin/.claude-plugin/icon.png`, the only place the directory reads it (its review refused the icon at the plugin root). `--check` fails on an icon anywhere else, or on any other image.
 
 ## 1.2.0 — 2026-12-11
 

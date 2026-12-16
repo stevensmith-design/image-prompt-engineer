@@ -63,6 +63,8 @@ ANY_MARKER_RE = re.compile(r"github-only:(start|end)")
 # Directory rules (non-Verified publisher).
 ALLOWED_EXTENSIONS = {".md", ".json", ".png"}
 IMAGE_EXTENSIONS = {".png"}
+# The directory reads the icon from .claude-plugin/icon.png and nowhere else (ICON_PLACED_ELSEWHERE).
+ICON_PATH = ".claude-plugin/icon.png"
 MAX_TOTAL_TEXT = 512000   # bytes; total must stay below this (500 KiB)
 MAX_FILE_TEXT = 262144    # bytes; each non-image file must stay below this (256 KiB)
 README_MIN_WORDS = 40
@@ -321,8 +323,10 @@ def check_files_and_sizes(failures):
         if p.name == ".DS_Store":
             failures.append(f".DS_Store not allowed: plugin/{rel}")
             continue
-        if rel.startswith(".claude-plugin/") and rel != ".claude-plugin/plugin.json":
-            failures.append(f"only plugin.json goes in .claude-plugin/; move it to the plugin root: plugin/{rel}")
+        if rel.startswith(".claude-plugin/") and rel not in (".claude-plugin/plugin.json", ICON_PATH):
+            failures.append(f"only plugin.json and icon.png go in .claude-plugin/: plugin/{rel}")
+        if p.suffix.lower() in IMAGE_EXTENSIONS and rel != ICON_PATH:
+            failures.append(f"the only image allowed is the icon, at plugin/{ICON_PATH}: plugin/{rel}")
         if p.suffix.lower() not in ALLOWED_EXTENSIONS:
             failures.append(f"file type not allowed (only .md, .json, .png): plugin/{rel}")
         if p.suffix.lower() in IMAGE_EXTENSIONS:
@@ -438,6 +442,8 @@ def load_plugin_json(failures):
         failures.append("plugin.json is missing 'icon'")
     elif not (PLUGIN / icon).resolve().is_file() or PLUGIN.resolve() not in (PLUGIN / icon).resolve().parents:
         failures.append(f"plugin.json icon {icon!r} not found inside plugin/")
+    elif icon != "./" + ICON_PATH:
+        failures.append(f"plugin.json icon is {icon!r}; set it to './{ICON_PATH}'")
     if data.get("version") and parse_version(data["version"]) is None:
         failures.append(f"plugin.json version {data['version']!r} is not MAJOR.MINOR.PATCH")
     return data
