@@ -23,6 +23,7 @@ plugin.json, the icon, README.md, PRIVACY.md and CHANGELOG.md are hand-written.
 import argparse
 import datetime
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -312,29 +313,18 @@ def plugin_files():
     return sorted(entries)
 
 
-# Only the picture: no metadata such as C2PA content credentials (caBX), text or EXIF. The directory
-# refused the icon while it carried a C2PA block.
-PNG_ALLOWED_CHUNKS = {b"IHDR", b"PLTE", b"IDAT", b"IEND", b"tRNS"}
+# In an update the directory refuses any change to an image, the icon included (moved, edited or
+# stripped of metadata), unless an appeal explains it. Keep the icon byte-for-byte as it is in the
+# live listing: this is its git blob id. Change it only together with an appeal.
+LIVE_ICON_BLOB = "194dcb9e19e7ea805c3e20f6108858ac96bc53df"
 
 
 def check_png_chunks(p, rel, failures):
     data = p.read_bytes()
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        failures.append(f"not a PNG file: plugin/{rel}")
-        return
-    i, extra = 8, []
-    while i + 8 <= len(data):
-        n = int.from_bytes(data[i:i + 4], "big")
-        kind = data[i + 4:i + 8]
-        if kind not in PNG_ALLOWED_CHUNKS:
-            extra.append(kind.decode("latin-1"))
-        i += 12 + n
-        if kind == b"IEND":
-            break
-    if i != len(data):
-        failures.append(f"data after the end of the PNG: plugin/{rel}")
-    if extra:
-        failures.append(f"PNG carries metadata ({', '.join(extra)}); keep only the picture: plugin/{rel}")
+    blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+    if rel == ICON_PATH and blob != LIVE_ICON_BLOB:
+        failures.append(f"plugin/{rel} differs from the icon in the live listing (blob {LIVE_ICON_BLOB[:7]}); "
+                        "the directory refuses a changed image in an update. Restore it, or appeal.")
 
 
 def check_files_and_sizes(failures):

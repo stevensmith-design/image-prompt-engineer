@@ -4,6 +4,7 @@
 
 - README: Install now offers the plugin from Anthropic's plugin directory, alongside the GitHub edition.
 - `plugin/`: layers, transparent backgrounds and the editable SVG note are GitHub-only, so the directory edition no longer points to the paid Gemini API.
+- `plugin/`: the icon is the live listing's file again, byte for byte (the directory refuses a changed image in an update); `--check` fails if it differs, replacing the metadata check.
 - `plugin/`: its changelog no longer names the icon file, which the directory refused as a reference to a file the plugin runs; `--check` fails on plugin text that names a bundled image.
 - `plugin/`: the icon no longer carries its embedded C2PA data block; `--check` fails on a PNG with any metadata.
 - `plugin/`: the icon goes back to `plugin/.claude-plugin/icon.png`, the only place the directory reads it (its review refused the icon at the plugin root). `--check` fails on an icon anywhere else, or on any other image.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.6 — 2026-12-17
+
+- The icon is back to exactly the file in the listing, unchanged since 1.0.2: the directory takes
+  any change to an image in an update as a change to review. No change to the skill.
+
 ## 1.1.5 — 2026-12-17
 
 - The changelog no longer names the icon file, so the directory's review doesn't take it for a file
