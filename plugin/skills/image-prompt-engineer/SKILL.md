@@ -1,6 +1,6 @@
 ---
 name: image-prompt-engineer
-description: "Writes detailed, high-quality AI image prompts so the user doesn't have to: a plain-language brief plus structured JSON details, tuned for Google's Nano Banana (Gemini Image) and OpenAI's GPT Image models. Use whenever the user wants to create or edit an image with Nano Banana, Gemini, GPT Image, ChatGPT or DALL-E (including splitting an image made with them into layers, or a transparent cut-out), asks for an image prompt or a text-to-image prompt, or wants a structured or JSON image prompt. Writes the prompt straight away from sensible defaults and returns one copy-and-paste prompt, asking only when it must, with no setup needed."
+description: "Writes detailed, high-quality AI image prompts so the user doesn't have to: a plain-language brief plus structured JSON details, tuned for Google's Nano Banana (Gemini Image) and OpenAI's GPT Image models. Use whenever the user wants to create or edit an image with Nano Banana, Gemini, GPT Image, ChatGPT or DALL-E, asks for an image prompt or a text-to-image prompt, or wants a structured or JSON image prompt. Writes the prompt straight away from sensible defaults and returns one copy-and-paste prompt, asking only when it must, with no setup needed."
 license: MIT
 metadata:
   author: Steven Smith
@@ -70,10 +70,6 @@ Web search grounding is a Nano Banana feature. For GPT Image, don't use the web-
 or the `web_search` field: get the facts first (look them up if you can, or ask the user, or have
 them ask ChatGPT to search in the same chat), then write those facts into a text-to-image prompt
 as plain description. See `references/gpt-image.md`.
-
-**Layers and transparent cut-outs** aren't a separate framework. They're Nano Banana 3 features of
-the Gemini API, not the Gemini app. A layer split takes the user's image as its input (Multimodal).
-See "Layers and transparent backgrounds" in `references/nano-banana.md`.
 
 ---
 
@@ -145,7 +141,7 @@ The JSON has two kinds of fields:
 
 ```json
 {
-  "operation": "generate | edit | decompose",
+  "operation": "generate | edit",
   "framework": "text-to-image | multimodal | web-search | text-rendering | creative-director",
 
   "subject": "Concrete noun-based description of the primary subject",
@@ -223,18 +219,13 @@ The JSON has two kinds of fields:
 
   "preserve": ["Elements that must not change in an edit, e.g. the face, the logo, the camera angle"],
 
-  "layers": [
-    "Layer 0: the background, with the foreground elements removed and the gaps filled in",
-    "Layer 1: one element to isolate, e.g. the coffee glass"
-  ],
-
   "output": {
     "model": "gemini-nano-banana-3 | gpt-image-2.5-sunburst | ...",
     "aspect_ratio": "16:9",
     "resolution": "0.5K | 1K | 2K | 4K | 8K (Nano Banana; 0.5K on Nano Banana 2 only, 8K on Nano Banana 3 only)",
     "size": "1536x1024 (GPT Image)",
     "quality": "auto | low | medium | high | xhigh | max (GPT Image)",
-    "background": "transparent (GPT Image, or Nano Banana 3 through the API; only when needed)"
+    "background": "transparent (GPT Image, only when needed)"
   },
 
   "natural_language_prompt": "The assembled prompt, built from the content fields"
@@ -249,8 +240,6 @@ Use only the `output` keys that apply to the target model.
 - **Text in more than one language:** split each line into `parts` and add a `rule` saying all
   parts appear together. A single mixed string like "醤油ラーメン Shoyu Ramen ¥950" lets the model drop
   one language.
-- **Layers (Nano Banana 3):** set `operation` to `decompose`, make the user's image reference 1,
-  and list every layer in `layers`, starting with Layer 0, the background: 3 to 6 layers in total.
 
 ---
 
@@ -294,7 +283,7 @@ and let the JSON hold the rest. Anything stated in both must say the same thing.
   shallow-focus portrait look, not exact optics.
 - **Always close with the format.** The brief's last sentence is the orientation and aspect ratio,
   in this pattern: "Wide 16:9 landscape format.", "Portrait 4:5 format.", "Square 1:1 format.",
-  "Ultra-wide 21:9 format." For a transparent background (GPT Image, or Nano Banana 3 through the API), say so in the same closing
+  "Ultra-wide 21:9 format." For a transparent background (GPT Image), say so in the same closing
   line: "Transparent background. Square 1:1 format." For an edit that keeps the original frame,
   close with "Keep the original 3:2 landscape framing."
 
@@ -355,7 +344,7 @@ pins down every detail (see Step 5). Show the user, in this order:
      chat for an edit or the next image in a set ("in the same chat, after the hero photo you just
      made"). Name only the free app. Mention paid tools (AI Studio, the OpenAI Playground or API)
      only if the user brought them up, or asked for something the free apps can't do, such as an
-     exact 2K, 4K or 8K file, layers, or a true transparent background from Nano Banana 3.
+     exact 2K, 4K or 8K file.
    - **Target:** the aspect ratio, plus a minimum pixel size when the use needs one (print, a slide,
      a banner).
    - **Attach:** which images to attach, in order and by role ("Image 1: your product photo. Image
@@ -440,8 +429,6 @@ After delivering the prompt, offer these refinement paths:
 3. **Style transfer:** "Share a reference image and I'll write a prompt that applies its style."
 4. **Localization:** "Want a version with the text in another language?"
 5. **Other model:** "Want the same image prompted for the other model, to compare?"
-6. **Layers (Nano Banana 3):** "Want it split into layers you can move around in a design tool?
-   That needs the Gemini API with a paid key."
 
 When iterating on a generated image, edit it (pass it back as a reference) rather than
 regenerating from scratch, change one thing per round, and restate what must be preserved. Phrases

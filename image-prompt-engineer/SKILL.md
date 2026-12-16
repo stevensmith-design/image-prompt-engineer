@@ -74,10 +74,12 @@ or the `web_search` field: get the facts first (look them up if you can, or ask 
 them ask ChatGPT to search in the same chat), then write those facts into a text-to-image prompt
 as plain description. See `references/gpt-image.md`.
 
+<!-- github-only:start -->
 **Layers and transparent cut-outs** aren't a separate framework. They're Nano Banana 3 features of
 the Gemini API, not the Gemini app. A layer split takes the user's image as its input (Multimodal).
 See "Layers and transparent backgrounds" in `references/nano-banana.md`.
 
+<!-- github-only:end -->
 ---
 
 ## Step 3 — Prompt First, Questions After
@@ -148,7 +150,9 @@ The JSON has two kinds of fields:
 
 ```json
 {
+<!-- github-only:start replace=skill-operation -->
   "operation": "generate | edit | decompose",
+<!-- github-only:end -->
   "framework": "text-to-image | multimodal | web-search | text-rendering | creative-director",
 
   "subject": "Concrete noun-based description of the primary subject",
@@ -226,18 +230,22 @@ The JSON has two kinds of fields:
 
   "preserve": ["Elements that must not change in an edit, e.g. the face, the logo, the camera angle"],
 
+<!-- github-only:start -->
   "layers": [
     "Layer 0: the background, with the foreground elements removed and the gaps filled in",
     "Layer 1: one element to isolate, e.g. the coffee glass"
   ],
 
+<!-- github-only:end -->
   "output": {
     "model": "gemini-nano-banana-3 | gpt-image-2.5-sunburst | ...",
     "aspect_ratio": "16:9",
     "resolution": "0.5K | 1K | 2K | 4K | 8K (Nano Banana; 0.5K on Nano Banana 2 only, 8K on Nano Banana 3 only)",
     "size": "1536x1024 (GPT Image)",
     "quality": "auto | low | medium | high | xhigh | max (GPT Image)",
+<!-- github-only:start replace=skill-background -->
     "background": "transparent (GPT Image, or Nano Banana 3 through the API; only when needed)"
+<!-- github-only:end -->
   },
 
   "natural_language_prompt": "The assembled prompt, built from the content fields"
@@ -252,8 +260,10 @@ Use only the `output` keys that apply to the target model.
 - **Text in more than one language:** split each line into `parts` and add a `rule` saying all
   parts appear together. A single mixed string like "醤油ラーメン Shoyu Ramen ¥950" lets the model drop
   one language.
+<!-- github-only:start -->
 - **Layers (Nano Banana 3):** set `operation` to `decompose`, make the user's image reference 1,
   and list every layer in `layers`, starting with Layer 0, the background: 3 to 6 layers in total.
+<!-- github-only:end -->
 
 ---
 
@@ -297,7 +307,9 @@ and let the JSON hold the rest. Anything stated in both must say the same thing.
   shallow-focus portrait look, not exact optics.
 - **Always close with the format.** The brief's last sentence is the orientation and aspect ratio,
   in this pattern: "Wide 16:9 landscape format.", "Portrait 4:5 format.", "Square 1:1 format.",
+<!-- github-only:start replace=skill-closing-format -->
   "Ultra-wide 21:9 format." For a transparent background (GPT Image, or Nano Banana 3 through the API), say so in the same closing
+<!-- github-only:end -->
   line: "Transparent background. Square 1:1 format." For an edit that keeps the original frame,
   close with "Keep the original 3:2 landscape framing."
 
@@ -358,7 +370,9 @@ pins down every detail (see Step 5). Show the user, in this order:
      chat for an edit or the next image in a set ("in the same chat, after the hero photo you just
      made"). Name only the free app. Mention paid tools (AI Studio, the OpenAI Playground or API)
      only if the user brought them up, or asked for something the free apps can't do, such as an
+<!-- github-only:start replace=skill-paid-tools -->
      exact 2K, 4K or 8K file, layers, or a true transparent background from Nano Banana 3.
+<!-- github-only:end -->
    - **Target:** the aspect ratio, plus a minimum pixel size when the use needs one (print, a slide,
      a banner).
    - **Attach:** which images to attach, in order and by role ("Image 1: your product photo. Image
@@ -481,8 +495,10 @@ After delivering the prompt, offer these refinement paths:
 3. **Style transfer:** "Share a reference image and I'll write a prompt that applies its style."
 4. **Localization:** "Want a version with the text in another language?"
 5. **Other model:** "Want the same image prompted for the other model, to compare?"
+<!-- github-only:start -->
 6. **Layers (Nano Banana 3):** "Want it split into layers you can move around in a design tool?
    That needs the Gemini API with a paid key."
+<!-- github-only:end -->
 
 <!-- github-only:start -->
 Don't add API generation to this list unless the user has already asked about it or has a key set up.

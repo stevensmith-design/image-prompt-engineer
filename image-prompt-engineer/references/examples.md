@@ -1,6 +1,8 @@
 # Worked Examples
 
+<!-- github-only:start replace=examples-count -->
 Ten examples across the five frameworks and both model families. Each shows the full internal
+<!-- github-only:end -->
 spec, with the brief in `natural_language_prompt`. Read the one closest to the user's request when
 you need a model answer. The last section shows a complete answer exactly as the user sees it.
 
@@ -360,6 +362,7 @@ detail; JSON alone kept the detail but misread "left/right" seating and dropped 
 
 ---
 
+<!-- github-only:start -->
 ## 10. Layers — Split a Finished Poster for a Design Tool (Nano Banana 3)
 
 The user made a café poster and wants to move its parts around in Figma. Layers are a Nano Banana
@@ -397,6 +400,7 @@ so set the text again in Figma if you'll want to edit it."
 
 ---
 
+<!-- github-only:end -->
 ## The Complete Answer, as the User Sees It
 
 This is Example 1 rendered in the Step 6 format: assumptions, a heading, the instructions, one code

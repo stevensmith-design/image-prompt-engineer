@@ -9,7 +9,9 @@ https://ai.google.dev/gemini-api/docs/image-generation before relying on the lim
 
 | Model | ID | Use it when |
 |---|---|---|
+<!-- github-only:start replace=nano-banana-3-row -->
 | **Nano Banana 3** (default) | `gemini-nano-banana-3` | Almost everything. Google's recommended model for new work, and the only one with 8K, transparent backgrounds and layers. |
+<!-- github-only:end -->
 | Nano Banana 2.1 | `gemini-nano-banana-2.1` | The previous default. Use it when the user asks for it. |
 | Nano Banana Pro | `gemini-3-pro-image` | Style reference images (the only model with a style role), professional typography, or the user asks for Pro. |
 | Nano Banana 2 | `gemini-3.1-flash-image` | The user needs 0.5K (512px) output. Previous generation. |
@@ -25,7 +27,9 @@ https://ai.google.dev/gemini-api/docs/image-generation before relying on the lim
 | Reference images (max 14 total) | 10 objects + 4 characters | 10 objects + 4 characters | 6 objects + 5 characters + 3 style | 10 objects + 4 characters | 14 objects |
 | Search grounding | Web + image search | Web + image search | Web search | Web + image search | No |
 | Thinking levels | minimal, medium, high (default medium) | minimal, medium, high (default medium) | Always on | minimal, high (default minimal) | minimal, high |
+<!-- github-only:start -->
 | Transparent backgrounds and layers | Yes, through the API | No | No | No | No |
+<!-- github-only:end -->
 
 **Aspect ratios:** `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`. Nano
 Banana 3, 2.1 and 2 also support the extreme ratios `1:4`, `4:1`, `1:8`, `8:1`.
@@ -59,10 +63,12 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
 <!-- github-only:end -->
   settings panel, then paste the prompt. Best for control, but image generation needs a paid API
   key with billing enabled (the free tier has no image quota). Mention it only as the option for
+<!-- github-only:start replace=nano-banana-api -->
   users who already have one, or when the user asks for something only the API does: layers or a
   true transparent background (see below).
 - **API / Vertex AI**: send the prompt as `input`, and set `aspect_ratio`, `image_size` and (Nano
   Banana 3) `background` in `response_format`.
+<!-- github-only:end -->
   <!-- github-only:start -->
   See `scripts/generate.py`.
   <!-- github-only:end -->
@@ -89,6 +95,7 @@ always carries the aspect ratio, and settings are a bonus where the tool has the
 - **Localization:** Nano Banana can translate text in place. Ask for "the same design with the text
   translated into Japanese", and check the output with a native speaker before using it.
 
+<!-- github-only:start -->
 ## Layers and transparent backgrounds (Nano Banana 3)
 
 Both are Nano Banana 3 features that Google documents for the Gemini API (`v1beta`) only, not for
@@ -125,7 +132,6 @@ enlarge or crop any element."
 **Editable SVG:** the API can also return a layered SVG with live, editable text, as a task setting
 rather than a prompt. Mention it only to users on the API who need editable vector text.
 
-<!-- github-only:start -->
 ## API notes
 
 The Gemini API generates images through the Interactions endpoint:
